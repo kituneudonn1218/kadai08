@@ -1,3 +1,22 @@
+
+from flask import Flask, request, render_template
+import random
+
+app = Flask(__name__)
+
+# トップページ
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+
+# じゃんけん入力画面
+@app.route('/janken')
+def janken():
+    return render_template('janken_form.html')
+
+
+# じゃんけん実行
 @app.route('/janken/play', methods=["POST"])
 def janken_play():
 
@@ -8,7 +27,22 @@ def janken_play():
 
     hand = request.form.get("hand", None)
 
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # 接待モードの確認
+    is_settai = request.form.get("is_settai")
+
+    if is_settai:
+        if hand is None:
+            hand = "rock"
+
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
 
     if hand == cpu:
         result_message = "あいこ"
@@ -42,3 +76,7 @@ def janken_play():
         hand=hand,
         cpu=cpu
     )
+
+
+if __name__ == '__main__':
+    app.run(host="0.0.0.0", port=8888, debug=True)

@@ -1,0 +1,42 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+  
+  :root {
+    font-size: 20pt;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 'Segoe UI', Roboto, Oxygen, Ubuntu,
+                 Cantarell, 'Open Sans',
+                 'Helvetica Neue', sans-serif;
+  }
+  
+  body {
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(to bottom,
+                                #003973,
+                                #e5e5be);
+  }
+  
+  main {
+    background: white;
+    padding: 5rem 2rem 2rem 2rem;
+    border-radius: 1rem;
+  }
+  
+  h1 {
+    text-align: center;
+  }
+  
+  button {
+    width: 100%;
+  }
