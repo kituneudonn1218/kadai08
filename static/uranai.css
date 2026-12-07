@@ -1,0 +1,102 @@
+
+/* ページ全体 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background-color: #f3f5fa;
+    color: #333;
+}
+
+/* メイン画面 */
+main {
+    width: 90%;
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* 見出し */
+h1 {
+    text-align: center;
+    color: #4b65a5;
+    margin-bottom: 30px;
+}
+
+h2 {
+    text-align: center;
+    color: #e09b32;
+    margin-top: 25px;
+}
+
+/* 入力欄 */
+p {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* ボタン */
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: #5b78bd;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #405d9c;
+}
+
+/* 結果表示 */
+.result {
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+    background-color: #f0f4ff;
+    border-radius: 10px;
+}
+
+.result-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #e09b32;
+}
+
+/* 入力不備のメッセージ */
+.error {
+    color: #d9534f;
+    text-align: center;
+}
+
+/* 戻るリンク */
+.back {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    color: #5b78bd;
+    text-decoration: none;
+}

@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>占い結果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+
+    <main>
+
+        <h1>占い結果</h1>
+
+        <p>名前：{{ name }}</p>
+
+        <p>生年月日：{{ birthday }}</p>
+
+        <div class="result">
+
+            <p>あなたの運勢</p>
+
+            <p class="result-number">{{ result }}</p>
+
+            {% if result_message == "入力不備で占えませんでした" %}
+                <h2 class="error">{{ result_message }}</h2>
+            {% else %}
+                <h2>{{ result_message }}</h2>
+            {% endif %}
+
+        </div>
+
+        <a href="/uranai" class="back">もう一度占う</a>
+
+        <a href="/" class="back">トップページへ戻る</a>
+
+    </main>
+
+</body>
+</html>
