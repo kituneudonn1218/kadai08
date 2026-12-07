@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>占い結果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 <body>
 
@@ -16,14 +17,23 @@
 
         <p>生年月日：{{ birthday }}</p>
 
-        <p>占い結果：{{ result }}</p>
+        <div class="result">
 
-        <h2>{{ result_message }}</h2>
+            <p>あなたの運勢</p>
 
-        <button type="button"
-                onclick="window.history.back(); return false;">
-            戻る
-        </button>
+            <p class="result-number">{{ result }}</p>
+
+            {% if result_message == "入力不備で占えませんでした" %}
+                <h2 class="error">{{ result_message }}</h2>
+            {% else %}
+                <h2>{{ result_message }}</h2>
+            {% endif %}
+
+        </div>
+
+        <a href="/uranai" class="back">もう一度占う</a>
+
+        <a href="/" class="back">トップページへ戻る</a>
 
     </main>
 
