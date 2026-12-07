@@ -1,6 +1,7 @@
 
 from flask import Flask, request, render_template
 import random
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -95,13 +96,57 @@ def uranai():
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
 
-    name = request.form.get("name")
-    birthday = request.form.get("birthday")
+    name = request.form.get("name", "").strip()
+    birthday = request.form.get("birthday", "")
+
+    # 占い結果の初期値
+    result = 1
+    result_message = "入力不備で占えませんでした"
+
+    try:
+        # 名前と生年月日の入力確認
+        if name and birthday:
+
+            # 現在の日付をyyyyMMddの整数に変換
+            today = int(datetime.now().strftime("%Y%m%d"))
+
+            # 生年月日をyyyyMMddの整数に変換
+            birth = int(
+                datetime.strptime(birthday, "%Y-%m-%d").strftime("%Y%m%d")
+            )
+
+            # 日付の差の絶対値を計算
+            difference = abs(today - birth)
+
+            # 日付の差に名前の文字数を掛ける
+            calculation = difference * len(name)
+
+            # 計算結果を5で割った余りを使って占い結果を決定
+            results = [5, 1, 3, 2, 4]
+            result = results[calculation % 5]
+
+            # 占い結果に応じたメッセージ
+            messages = {
+                1: "大吉！今日は最高の一日になりそうです。",
+                2: "中吉！物事が順調に進みそうです。",
+                3: "小吉！小さな幸運が訪れそうです。",
+                4: "吉！落ち着いて行動すると良いでしょう。",
+                5: "凶！今日は慎重に行動しましょう。"
+            }
+
+            result_message = messages[result]
+
+    except (ValueError, TypeError):
+        # 日付を正しく変換できない場合
+        result = 1
+        result_message = "入力不備で占えませんでした"
 
     return render_template(
         'uranai_play.html',
         name=name,
-        birthday=birthday
+        birthday=birthday,
+        result=result,
+        result_message=result_message
     )
 
 
